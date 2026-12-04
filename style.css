@@ -1,0 +1,1277 @@
+/* =====================================
+   NOVELIA - CREAM & OLIVE DESIGN
+===================================== */
+
+/* ---------- COLOR PALETTE ---------- */
+
+:root {
+    --cream: #F3E5C5;
+    --ivory: #E9D8B2;
+    --card: #FFF9EB;
+
+    --olive: #286747;
+    --olive-dark: #174D38;
+    --olive-deep: #103629;
+
+    --sage: #C5D49A;
+    --sage-light: #E1EACB;
+
+    --gold: #D2A64A;
+    --border: #D1BD8D;
+
+    --text: #29392E;
+    --text-soft: #596B58;
+    --white: #FFF9EB;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    line-height: 1.7;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- GENERAL ---------- */
+
+section {
+    width: 100%;
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    color: var(--olive-dark);
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--text-soft);
+}
+
+.section-subtitle {
+    color: var(--olive);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background-color: var(--olive-dark);
+    border-bottom: 1px solid var(--olive-deep);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--cream);
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    color: #E9EBDD;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--sage);
+}
+
+#themeToggle {
+    background-color: var(--sage);
+    color: var(--olive-deep);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 17px;
+    font-size: 13px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+#themeToggle:hover {
+    background-color: #D0D5B8;
+    transform: translateY(-2px);
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 520px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    background:
+        linear-gradient(
+            rgba(38, 48, 35, 0.62),
+            rgba(38, 48, 35, 0.72)
+        ),
+        url("images/NOVELIA-library.png") center/cover no-repeat;
+    color: var(--cream);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-subtitle {
+    color: #D2D5B5;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 20px;
+    color: var(--cream);
+}
+
+.hero-description {
+    font-size: 17px;
+    color: #E4E7D8;
+    margin-bottom: 30px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background-color: var(--sage);
+    color: var(--olive-deep);
+    padding: 13px 30px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background-color: #D0D5B8;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    display: none;
+}
+
+/* ---------- SEARCH SECTION ---------- */
+
+.books-section {
+    background-color: var(--cream);
+}
+
+.books-tools {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.books-tools input,
+.books-tools select {
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--card);
+    color: var(--text);
+    outline: none;
+    transition: 0.3s;
+}
+
+.books-tools input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.books-tools select {
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.books-tools input:focus,
+.books-tools select:focus {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px rgba(115, 123, 80, 0.15);
+}
+
+.books-tools input::placeholder {
+    color: #999B86;
+}
+
+/* ---------- BOOKS CONTAINER ---------- */
+
+.books-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    width: 100%;
+    min-height: 80px;
+}
+
+/* ---------- BOOK CARD ---------- */
+
+.book-card {
+    width: 220px;
+    max-width: 100%;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(54, 63, 42, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(54, 63, 42, 0.13);
+}
+
+.book-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: var(--ivory);
+    margin-bottom: 15px;
+}
+
+.book-card h3 {
+    color: var(--olive-dark);
+    font-size: 16px;
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+.book-card p {
+    color: var(--text-soft);
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.book-placeholder {
+    width: 100%;
+    height: 260px;
+    background: linear-gradient(145deg, var(--sage), var(--olive));
+    color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.book-card button {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--olive);
+    color: white;
+    transition: 0.3s;
+}
+
+.book-card button:hover {
+    background-color: var(--olive-dark);
+}
+
+.book-card button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------- SEARCH MESSAGES ---------- */
+
+.initial-search-message,
+.search-message,
+.no-results,
+.error-message,
+.books-container > p {
+    width: 100%;
+    text-align: center;
+    padding: 25px;
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+.error-message {
+    color: #963F3F;
+    background-color: #F8EAE5;
+    border-radius: 10px;
+}
+
+#loadMoreBooks {
+    display: block;
+    margin: 35px auto 0;
+    padding: 12px 30px;
+    background-color: var(--olive);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+#loadMoreBooks:hover {
+    background-color: var(--olive-dark);
+}
+
+/* ---------- PERSONAL LIBRARY ---------- */
+
+#my-library {
+    background-color: var(--ivory);
+}
+
+#favorites {
+    background-color: var(--cream);
+}
+
+/* ---------- ADD BOOK FORM ---------- */
+
+#add-book {
+    background-color: var(--ivory);
+}
+
+.add-book-form {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 5px 20px rgba(54, 63, 42, 0.06);
+}
+
+.add-book-form input,
+.add-book-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #FEFDF8;
+    color: var(--text);
+    outline: none;
+}
+
+.add-book-form input:focus,
+.add-book-form textarea:focus {
+    border-color: var(--olive);
+}
+
+.add-book-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.add-book-form label {
+    color: var(--olive-dark);
+    text-align: right;
+    font-size: 14px;
+}
+
+.add-book-form button {
+    padding: 13px;
+    background-color: var(--olive);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.add-book-form button:hover {
+    background-color: var(--olive-dark);
+}
+
+/* ---------- BOOK POPUP ---------- */
+
+.book-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(28, 35, 25, 0.75);
+    padding: 25px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-popup.active {
+    display: flex;
+}
+
+.popup-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 35px;
+    background-color: var(--cream);
+    color: var(--text);
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--sage-light);
+    color: var(--olive-dark);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.close-popup:hover {
+    background-color: var(--sage);
+}
+
+#popupBookDetails {
+    text-align: center;
+}
+
+#popupBookDetails img {
+    max-width: 180px;
+    max-height: 250px;
+    object-fit: contain;
+    margin: 10px auto 20px;
+    display: block;
+    border-radius: 8px;
+}
+
+#popupBookDetails h2 {
+    color: var(--olive-dark);
+    margin-bottom: 10px;
+}
+
+#popupBookDetails p {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+#popupBookDetails button {
+    padding: 11px 22px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--olive);
+    color: white;
+}
+
+#popupBookDetails button:hover {
+    background-color: var(--olive-dark);
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode {
+    background-color: #252C24;
+    color: #E9EBDD;
+}
+
+body.dark-mode .navbar {
+    background-color: #20271F;
+    border-bottom-color: #414936;
+}
+
+body.dark-mode .logo {
+    color: #DCE0CC;
+}
+
+body.dark-mode .navbar nav a {
+    color: #E9EBDD;
+}
+
+body.dark-mode .navbar nav a:hover {
+    color: var(--sage);
+}
+
+body.dark-mode #themeToggle {
+    background-color: #414936;
+    color: var(--cream);
+    border: 1px solid #737B50;
+}
+
+body.dark-mode .books-section,
+body.dark-mode #favorites {
+    background-color: #2B3229;
+}
+
+body.dark-mode #my-library,
+body.dark-mode #add-book {
+    background-color: #252C24;
+}
+
+body.dark-mode .section-heading h2 {
+    color: #DCE0CC;
+}
+
+body.dark-mode .section-heading p {
+    color: #C2C7AE;
+}
+
+body.dark-mode .section-subtitle {
+    color: #B5B99A;
+}
+
+body.dark-mode .books-tools input,
+body.dark-mode .books-tools select {
+    background-color: #343C32;
+    border-color: #59634A;
+    color: #F5F1E7;
+}
+
+body.dark-mode .books-tools input::placeholder {
+    color: #B5B99A;
+}
+
+body.dark-mode .book-card {
+    background-color: #343C32;
+    border-color: #4B5542;
+}
+
+body.dark-mode .book-card h3 {
+    color: #E5E8D5;
+}
+
+body.dark-mode .book-card p {
+    color: #C2C7AE;
+}
+
+body.dark-mode .book-card img {
+    background-color: #252C24;
+}
+
+body.dark-mode .book-placeholder {
+    background: linear-gradient(145deg, #737B50, #343C32);
+}
+
+body.dark-mode .book-card button,
+body.dark-mode #loadMoreBooks,
+body.dark-mode .add-book-form button,
+body.dark-mode #popupBookDetails button {
+    background-color: #737B50;
+    color: #FFFCF5;
+}
+
+body.dark-mode .book-card button:hover,
+body.dark-mode #loadMoreBooks:hover,
+body.dark-mode .add-book-form button:hover,
+body.dark-mode #popupBookDetails button:hover {
+    background-color: #8C9565;
+}
+
+body.dark-mode .initial-search-message,
+body.dark-mode .search-message,
+body.dark-mode .no-results,
+body.dark-mode .books-container > p {
+    color: #DCE0CC;
+}
+
+body.dark-mode .error-message {
+    background-color: #49312D;
+    color: #F2B9AA;
+}
+
+body.dark-mode .add-book-form {
+    background-color: #343C32;
+    border-color: #4B5542;
+}
+
+body.dark-mode .add-book-form input,
+body.dark-mode .add-book-form textarea {
+    background-color: #252C24;
+    border-color: #59634A;
+    color: #F5F1E7;
+}
+
+body.dark-mode .add-book-form input::placeholder,
+body.dark-mode .add-book-form textarea::placeholder {
+    color: #B5B99A;
+}
+
+body.dark-mode .add-book-form label {
+    color: #DCE0CC;
+}
+
+body.dark-mode .popup-content {
+    background-color: #2B3229;
+    color: #E9EBDD;
+}
+
+body.dark-mode .close-popup {
+    background-color: #414936;
+    color: #F5F1E7;
+}
+
+body.dark-mode #popupBookDetails h2 {
+    color: #DCE0CC;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    #themeToggle {
+        font-size: 12px;
+        padding: 8px 13px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 50px 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 50px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .books-tools {
+        flex-direction: column;
+    }
+
+    .books-tools input,
+    .books-tools select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .books-container {
+        gap: 15px;
+    }
+
+    .book-card {
+        width: calc(50% - 10px);
+        min-width: 145px;
+        padding: 10px;
+    }
+
+    .book-card img,
+    .book-placeholder {
+        height: 210px;
+    }
+
+    .book-card h3 {
+        font-size: 14px;
+    }
+
+    .book-card p {
+        font-size: 12px;
+    }
+
+    .add-book-form {
+        padding: 20px;
+    }
+
+    .popup-content {
+        padding: 35px 20px 25px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .book-card {
+        width: 100%;
+        max-width: 230px;
+    }
+}
+/* =====================================
+   NOVELIA - CINEMATIC FANTASY LAYER
+===================================== */
+
+/* ---------- CINEMATIC HERO ---------- */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Golden magical lighting */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(218, 190, 125, 0.22),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(181, 185, 154, 0.15),
+            transparent 35%
+        );
+
+    animation: magicalGlow 8s ease-in-out infinite alternate;
+}
+
+/* Floating magical particles */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 232, 175, 0.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 230, 0.7) 1px, transparent 2px),
+        radial-gradient(circle, rgba(181, 185, 154, 0.8) 2px, transparent 3px);
+
+    background-size:
+        130px 150px,
+        190px 210px,
+        240px 230px;
+
+    background-position:
+        10px 20px,
+        70px 100px,
+        120px 40px;
+
+    opacity: 0.45;
+
+    animation: floatingParticles 25s linear infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hero title */
+
+.hero h2 {
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(218, 190, 125, 0.2);
+    animation: heroTitleReveal 1.5s ease both;
+}
+
+.hero-subtitle {
+    text-shadow: 0 0 15px rgba(218, 190, 125, 0.35);
+    animation: heroTitleReveal 1.8s ease both;
+}
+
+.hero-description {
+    animation: heroTitleReveal 2.1s ease both;
+}
+
+/* ---------- MAGICAL BUTTON ---------- */
+
+.explore-btn {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(181, 185, 154, 0.15);
+}
+
+.explore-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: 0.7s;
+}
+
+.explore-btn:hover::before {
+    left: 140%;
+}
+
+/* ---------- SECTION ATMOSPHERE ---------- */
+
+.section-heading h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.section-heading h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 2px;
+    margin: 12px auto 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+/* ---------- CINEMATIC BOOK CARDS ---------- */
+
+.book-card {
+    position: relative;
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        rgba(181, 185, 154, 0.13),
+        transparent 45%,
+        rgba(181, 164, 119, 0.12)
+    );
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-9px) scale(1.015);
+    border-color: var(--gold);
+
+    box-shadow:
+        0 15px 35px rgba(54, 63, 42, 0.13),
+        0 0 18px rgba(181, 164, 119, 0.12);
+}
+
+.book-card:hover::before {
+    opacity: 1;
+}
+
+.book-card img {
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.book-card:hover img {
+    transform: scale(1.035);
+    filter: brightness(1.04);
+}
+
+/* ---------- POPUP ATMOSPHERE ---------- */
+
+.book-popup {
+    backdrop-filter: blur(7px);
+}
+
+.popup-content {
+    animation: popupReveal 0.4s ease both;
+}
+
+/* ---------- DARK MODE CINEMATIC LIGHT ---------- */
+
+body.dark-mode .hero::before {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(181, 164, 119, 0.17),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(115, 123, 80, 0.2),
+            transparent 35%
+        );
+}
+
+body.dark-mode .book-card:hover {
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(181, 164, 119, 0.12);
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes magicalGlow {
+    from {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes floatingParticles {
+    from {
+        background-position:
+            10px 20px,
+            70px 100px,
+            120px 40px;
+    }
+
+    to {
+        background-position:
+            10px -180px,
+            70px -120px,
+            120px -210px;
+    }
+}
+
+@keyframes heroTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popupReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   NOVELIA - EMERALD LUXURY FINISH
+===================================== */
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(
+        110deg,
+        #103629,
+        #174D38,
+        #286747
+    );
+    border-bottom: 2px solid #D2A64A;
+}
+
+.logo {
+    color: #F3E5C5;
+    text-shadow: 0 0 15px rgba(210, 166, 74, 0.3);
+}
+
+.navbar nav a:hover {
+    color: #E5BD65;
+}
+
+/* Theme button */
+#themeToggle {
+    background: #D2A64A;
+    color: #103629;
+    font-weight: bold;
+}
+
+#themeToggle:hover {
+    background: #E5BD65;
+}
+
+/* Hero */
+.hero {
+    background:
+        linear-gradient(
+            rgba(16, 54, 41, 0.48),
+            rgba(16, 54, 41, 0.68)
+        ),
+        url("images/NOVELIA-library.png") center/cover no-repeat;
+}
+
+.hero-subtitle {
+    color: #E5BD65;
+}
+
+.hero h2 {
+    color: #FFF9EB;
+}
+
+/* Section headings */
+.section-heading h2 {
+    color: #174D38;
+}
+
+.section-subtitle {
+    color: #A77B28;
+}
+
+/* Main buttons */
+.explore-btn {
+    background: linear-gradient(
+        135deg,
+        #DDB75F,
+        #C18C32
+    );
+    color: #103629;
+    font-weight: bold;
+    box-shadow: 0 5px 22px rgba(210, 166, 74, 0.25);
+}
+
+.explore-btn:hover {
+    background: #EBCB7D;
+    color: #103629;
+}
+
+/* Book cards */
+.book-card {
+    background: #FFF9EB;
+    border: 1px solid #D1BD8D;
+    box-shadow: 0 7px 22px rgba(23, 77, 56, 0.12);
+}
+
+.book-card h3 {
+    color: #174D38;
+}
+
+.book-card:hover {
+    border-color: #D2A64A;
+    box-shadow:
+        0 12px 30px rgba(23, 77, 56, 0.18),
+        0 0 15px rgba(210, 166, 74, 0.15);
+}
+
+/* Book buttons */
+.book-card button,
+#loadMoreBooks,
+.add-book-form button,
+#popupBookDetails button {
+    background: #286747;
+    color: #FFF9EB;
+    font-weight: bold;
+}
+
+.book-card button:hover,
+#loadMoreBooks:hover,
+.add-book-form button:hover,
+#popupBookDetails button:hover {
+    background: #103629;
+}
+
+/* Search fields */
+.books-tools input,
+.books-tools select {
+    background: #FFF9EB;
+    border: 1px solid #C5AD75;
+}
+
+.books-tools input:focus,
+.books-tools select:focus {
+    border-color: #286747;
+    box-shadow: 0 0 0 3px rgba(40, 103, 71, 0.17);
+}
+
+/* Golden cinematic details */
+.section-heading h2::after {
+    background: linear-gradient(
+        to right,
+        transparent,
+        #D2A64A,
+        transparent
+    );
+}
+
+/* Dark mode */
+body.dark-mode {
+    background: #17251D;
+    color: #F3E5C5;
+}
+
+body.dark-mode .navbar {
+    background: #10251C;
+    border-bottom-color: #D2A64A;
+}
+
+body.dark-mode .books-section,
+body.dark-mode #favorites {
+    background: #1D2E23;
+}
+
+body.dark-mode #my-library,
+body.dark-mode #add-book {
+    background: #17251D;
+}
+
+body.dark-mode .book-card {
+    background: #263D2D;
+    border-color: #526B48;
+}
+
+body.dark-mode .book-card h3,
+body.dark-mode .section-heading h2 {
+    color: #E5D6A8;
+}
+
+body.dark-mode .book-card p {
+    color: #D0D8B8;
+}
+
+body.dark-mode .section-subtitle {
+    color: #D2A64A;
+}
+
+body.dark-mode .add-book-form {
+    background: #263D2D;
+    border-color: #526B48;
+}
+
+body.dark-mode .popup-content {
+    background: #1D2E23;
+    color: #F3E5C5;
+}

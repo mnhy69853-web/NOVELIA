@@ -1,0 +1,744 @@
+/* =====================================
+   NOVELIA BOOK READER
+   EMERALD & CHAMPAGNE LUXURY
+===================================== */
+
+/* ---------- COLOR PALETTE ---------- */
+
+:root {
+    --cream: #F3E5C5;
+    --ivory: #E9D8B2;
+    --card: #FFF9EB;
+
+    --olive: #286747;
+    --olive-dark: #174D38;
+    --olive-deep: #103629;
+
+    --sage: #C5D49A;
+    --sage-light: #E1EACB;
+
+    --gold: #D2A64A;
+    --border: #D1BD8D;
+
+    --text: #29392E;
+    --text-soft: #596B58;
+}
+
+/* =====================================
+   1. GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button,
+select,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+
+    background: linear-gradient(
+        110deg,
+        #103629,
+        #174D38,
+        #286747
+    );
+
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(16, 54, 41, 0.2);
+}
+
+.reader-logo {
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    color: var(--cream);
+    font-size: 28px;
+
+    text-shadow: 0 0 15px rgba(210, 166, 74, 0.3);
+}
+
+.back-button {
+    color: #FFF9EB;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    color: #E5BD65;
+}
+
+#readerThemeToggle {
+    background: var(--gold);
+    color: var(--olive-deep);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#readerThemeToggle:hover {
+    background: #E5BD65;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   3. BOOK INFORMATION
+===================================== */
+
+.book-info {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.book-info > p {
+    color: #A77B28;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.book-info h2 {
+    color: var(--olive-dark);
+    font-size: 27px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+#bookAuthor {
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+/* =====================================
+   4. READER CONTROLS
+===================================== */
+
+.reader-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+}
+
+.reader-controls button,
+.reader-controls select {
+    background: var(--card);
+    color: var(--olive-dark);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.reader-controls button:hover {
+    background: var(--sage-light);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.reader-controls button:focus,
+.reader-controls select:focus,
+#readerThemeToggle:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------- FILE PICKER ---------- */
+
+#bookFileInput {
+    display: block;
+    max-width: 90%;
+    padding: 10px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px dashed var(--olive);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#bookFileInput::file-selector-button {
+    background: var(--olive);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+#bookFileInput::file-selector-button:hover {
+    background: var(--olive-dark);
+}
+
+/* =====================================
+   5. PAGE NAVIGATION
+===================================== */
+
+.page-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 5px auto 20px;
+    padding: 12px;
+}
+
+.page-controls button {
+    background: var(--olive);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.page-controls button:hover {
+    background: var(--olive-deep);
+    box-shadow: 0 5px 15px rgba(23, 77, 56, 0.2);
+}
+
+#pageNumber {
+    color: var(--olive-dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =====================================
+   6. READER AREA
+===================================== */
+
+.reader-container {
+    width: 90%;
+    max-width: 1000px;
+    min-height: 550px;
+    margin: 20px auto 40px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 12px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(23, 77, 56, 0.10),
+        0 0 20px rgba(210, 166, 74, 0.06);
+}
+
+#bookViewer {
+    width: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    text-align: center;
+}
+
+#bookViewer > p {
+    color: var(--olive-dark);
+    line-height: 1.9;
+    padding: 25px 10px;
+}
+
+#bookViewer > a {
+    color: var(--olive);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#bookViewer > a:hover {
+    color: #A77B28;
+    text-decoration: underline;
+}
+
+/* ---------- EMPTY READER ---------- */
+
+.empty-reader {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+}
+
+.empty-reader span {
+    font-size: 65px;
+}
+
+.empty-reader h2 {
+    color: var(--olive-dark);
+    font-size: 25px;
+}
+
+.empty-reader p {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ---------- PDF READER ---------- */
+
+#pdfCanvas {
+    max-width: 100%;
+    height: auto;
+    background: white;
+}
+
+/* ---------- EPUB READER ---------- */
+
+#epubViewer {
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+    background: var(--card);
+    border-radius: 8px;
+}
+
+#epubViewer iframe {
+    border: none;
+    max-width: 100%;
+}
+
+/* ---------- OPEN LIBRARY READER ---------- */
+
+#bookViewer iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 500px;
+    border-radius: 8px;
+}
+
+/* ---------- GOOGLE BOOKS READER ---------- */
+
+#googleBooksViewer {
+    width: 100%;
+    min-height: 500px;
+}
+
+/* =====================================
+   7. READING PROGRESS
+===================================== */
+
+.reader-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* =====================================
+   8. SAVED BOOKMARKS
+===================================== */
+
+.saved-bookmarks-panel {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+
+    color: var(--text);
+    box-shadow: 0 5px 18px rgba(23, 77, 56, 0.08);
+}
+
+.saved-bookmarks-panel[hidden] {
+    display: none;
+}
+
+.saved-bookmarks-panel h3 {
+    color: var(--olive-dark);
+    margin-bottom: 15px;
+}
+
+.saved-bookmark-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.saved-bookmark-item button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+}
+
+.saved-bookmark-open {
+    flex: 1;
+    background: var(--olive);
+    color: white;
+}
+
+.saved-bookmark-open:hover {
+    background: var(--olive-dark);
+}
+
+.saved-bookmark-delete {
+    background: #EAD2C7;
+    color: #713F36;
+}
+
+.saved-bookmark-delete:hover {
+    background: #DFC0B2;
+}
+
+/* =====================================
+   9. CINEMATIC DETAILS
+===================================== */
+
+.book-info h2 {
+    text-shadow: 0 2px 15px rgba(210, 166, 74, 0.12);
+}
+
+.reader-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.reader-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.reader-controls button,
+.page-controls button,
+.saved-bookmark-item button {
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.reader-controls button:hover,
+.page-controls button:hover {
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   10. DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #17251D;
+    color: #F3E5C5;
+}
+
+/* ---------- HEADER ---------- */
+
+body.dark-mode .reader-header {
+    background: linear-gradient(
+        110deg,
+        #0C2018,
+        #102D20,
+        #174D38
+    );
+
+    border-color: var(--gold);
+}
+
+body.dark-mode .reader-logo {
+    color: var(--cream);
+}
+
+body.dark-mode .back-button {
+    color: #FFF9EB;
+}
+
+body.dark-mode .back-button:hover {
+    color: var(--gold);
+}
+
+/* ---------- BOOK INFORMATION ---------- */
+
+body.dark-mode .book-info > p {
+    color: var(--gold);
+}
+
+body.dark-mode .book-info h2 {
+    color: #E5D6A8;
+}
+
+body.dark-mode .book-info #bookAuthor,
+body.dark-mode .reader-footer {
+    color: #C5D49A;
+}
+
+/* ---------- CONTROLS ---------- */
+
+body.dark-mode .reader-controls button,
+body.dark-mode .reader-controls select {
+    background: #263D2D;
+    color: #F3E5C5;
+    border-color: #526B48;
+}
+
+body.dark-mode .reader-controls button:hover {
+    background: #34543B;
+    border-color: var(--gold);
+}
+
+body.dark-mode #readerThemeToggle {
+    background: var(--gold);
+    color: var(--olive-deep);
+    border: none;
+}
+
+body.dark-mode #bookFileInput {
+    background: #263D2D;
+    color: #F3E5C5;
+    border-color: #78905B;
+}
+
+/* ---------- NAVIGATION ---------- */
+
+body.dark-mode .page-controls button {
+    background: #286747;
+    color: white;
+}
+
+body.dark-mode .page-controls button:hover {
+    background: #174D38;
+}
+
+body.dark-mode #pageNumber {
+    color: #E5D6A8;
+}
+
+/* ---------- READER ---------- */
+
+body.dark-mode .reader-container {
+    background: #1D2E23;
+    border-color: #526B48;
+    border-top-color: var(--gold);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode #bookViewer > p {
+    color: #E5D6A8;
+}
+
+body.dark-mode .empty-reader h2 {
+    color: #E5D6A8;
+}
+
+body.dark-mode .empty-reader p {
+    color: #C5D49A;
+}
+
+body.dark-mode #epubViewer {
+    background: #1D2E23;
+}
+
+body.dark-mode #bookViewer > a {
+    color: var(--gold);
+}
+
+/* ---------- BOOKMARKS ---------- */
+
+body.dark-mode .saved-bookmarks-panel {
+    background: #1D2E23;
+    border-color: #526B48;
+    border-top-color: var(--gold);
+    color: #F3E5C5;
+}
+
+body.dark-mode .saved-bookmarks-panel h3 {
+    color: #E5D6A8;
+}
+
+body.dark-mode .saved-bookmark-item {
+    background: #263D2D;
+    border-color: #526B48;
+}
+
+body.dark-mode .saved-bookmark-open {
+    background: #286747;
+    color: white;
+}
+
+body.dark-mode .saved-bookmark-open:hover {
+    background: #174D38;
+}
+
+body.dark-mode .saved-bookmark-delete {
+    background: #663D3D;
+    color: white;
+}
+
+body.dark-mode .saved-bookmark-delete:hover {
+    background: #80504A;
+}
+
+/* =====================================
+   11. MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .reader-header {
+        padding: 15px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .reader-logo {
+        font-size: 21px;
+    }
+
+    .back-button {
+        font-size: 13px;
+    }
+
+    #readerThemeToggle {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .book-info {
+        padding: 30px 15px 20px;
+    }
+
+    .book-info h2 {
+        font-size: 22px;
+    }
+
+    .reader-controls {
+        gap: 8px;
+        padding: 15px 10px;
+    }
+
+    .reader-controls button,
+    .reader-controls select {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    #bookFileInput {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .page-controls {
+        gap: 12px;
+    }
+
+    .page-controls button {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .reader-container {
+        width: 94%;
+        padding: 12px;
+        min-height: 450px;
+    }
+
+    #bookViewer,
+    .empty-reader {
+        min-height: 420px;
+    }
+
+    .empty-reader h2 {
+        font-size: 21px;
+    }
+
+    .empty-reader p {
+        font-size: 13px;
+    }
+
+    #epubViewer {
+        height: 550px;
+    }
+
+    #bookViewer iframe {
+        min-height: 450px;
+    }
+
+    .saved-bookmark-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* =====================================
+   12. SMALL SCREENS
+===================================== */
+
+@media (max-width: 380px) {
+
+    .reader-header {
+        justify-content: center;
+    }
+
+    .reader-logo {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .page-controls {
+        flex-wrap: wrap;
+    }
+
+    .reader-controls {
+        flex-direction: row;
+    }
+}

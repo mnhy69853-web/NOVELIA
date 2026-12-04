@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVELIA | قارئ الكتب</title>
+
+    <link rel="stylesheet" href="reader.css">
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- EPUB.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Reader Header -->
+    <header class="reader-header">
+
+        <a href="index.html" class="back-button">
+            ← العودة للمكتبة
+        </a>
+
+        <h1 class="reader-logo">NOVELIA</h1>
+
+        <button id="readerThemeToggle">
+            🌙 الوضع الداكن
+        </button>
+
+    </header>
+
+
+    <!-- Book Information -->
+    <section class="book-info">
+
+        <p>YOUR PERSONAL READING SPACE</p>
+
+        <h2 id="bookTitle">مرحبًا بك في قارئ NOVELIA</h2>
+
+        <span id="bookAuthor">
+            ابدأ رحلتك بين صفحات الكتب
+        </span>
+
+    </section>
+
+
+    <!-- Reader Controls -->
+    <section class="reader-controls">
+
+        <button id="decreaseFont">A-</button>
+
+        <button id="increaseFont">A+</button>
+
+        <select id="fontFamily">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Tahoma">Tahoma</option>
+        </select>
+
+        <button id="bookmarkButton">
+            🔖 حفظ العلامة
+        </button>
+
+        <button id="showBookmarksButton">
+            📚 العلامات المحفوظة
+        </button>
+
+    </section>
+
+
+    <!-- Saved Bookmarks -->
+    <section
+        id="savedBookmarksPanel"
+        class="saved-bookmarks-panel"
+        hidden
+    >
+
+        <h3>علامات القراءة المحفوظة</h3>
+
+        <div id="savedBookmarksList"></div>
+
+    </section>
+
+
+    <!-- Book Reader -->
+    <main class="reader-container">
+
+        <div id="bookViewer">
+
+            <div class="empty-reader">
+
+                <span>📖</span>
+
+                <h2>كتابك القادم يبدأ هنا</h2>
+
+                <p>
+                    اختر كتابًا بصيغة PDF أو EPUB لبدء القراءة
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Reading Progress -->
+    <footer class="reader-footer">
+
+        <span id="readingProgress">
+            جاهز للقراءة
+        </span>
+
+    </footer>
+
+
+    <script src="https://www.google.com/books/jsapi.js"></script>
+    <script src="reader.js"></script>
+
+</body>
+
+</html>

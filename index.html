@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NOVELIA - اكتشف الكتب العربية والأجنبية، ونظّم مكتبتك الشخصية، واستمتع بتجربة قراءة مميزة.">
+
+    <title>NOVELIA | عالم الكتب</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==============================
+         NAVBAR
+    ============================== -->
+
+    <header class="navbar">
+
+        <h1 class="logo">NOVELIA</h1>
+
+        <nav aria-label="القائمة الرئيسية">
+
+            <a href="#home">الرئيسية</a>
+
+            <a href="#books">استكشف الكتب</a>
+
+            <a href="#my-library">مكتبتي</a>
+
+            <a href="#favorites">المفضلة</a>
+
+            <a href="#add-book">أضف كتابًا</a>
+
+        </nav>
+
+        <button
+            type="button"
+            id="themeToggle"
+            aria-label="تغيير مظهر الموقع">
+
+            🌙 الوضع الداكن
+
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ==============================
+             HOME SECTION
+        ============================== -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    WHERE STORIES COME ALIVE
+                </p>
+
+                <h2>
+                    كل حكاية تبدأ من هنا
+                </h2>
+
+                <p class="hero-description">
+                    اكتشف عوالم جديدة، وعيش بين صفحات لا تنتهي من الخيال والمعرفة.
+                </p>
+
+                <a href="#books" class="explore-btn">
+                    اكتشف الكتب
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="images/NOVELIA-library.png"
+                    alt="مكتبة NOVELIA الخيالية">
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             EXPLORE BOOKS
+        ============================== -->
+
+        <section id="books" class="books-section">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">
+                    YOUR NEXT STORY STARTS HERE
+                </p>
+
+                <h2>
+                    اكتشف عالم الكتب
+                </h2>
+
+                <p>
+                    استكشف آلاف الكتب العربية والأجنبية.
+                </p>
+
+            </div>
+
+
+            <!-- Search Tools -->
+
+            <div class="books-tools">
+
+                <select
+                    id="searchType"
+                    aria-label="نوع البحث">
+
+                    <option value="all">
+                        كل النتائج
+                    </option>
+
+                    <option value="book">
+                        البحث عن كتاب
+                    </option>
+
+                    <option value="author">
+                        البحث عن مؤلف
+                    </option>
+
+                </select>
+
+
+                <input
+                    type="search"
+                    id="searchBooks"
+                    placeholder="ابحث عن كتاب أو مؤلف..."
+                    aria-label="اكتب اسم الكتاب أو المؤلف"
+                    autocomplete="off"
+                >
+
+
+                <select
+                    id="categoryFilter"
+                    aria-label="تصنيف الكتب">
+
+                    <option value="all">
+                        كل التصنيفات
+                    </option>
+
+                    <option value="novel">
+                        روايات
+                    </option>
+
+                    <option value="fantasy">
+                        خيال وفانتازيا
+                    </option>
+
+                    <option value="romance">
+                        رومانسي
+                    </option>
+
+                    <option value="science">
+                        علم ومعرفة
+                    </option>
+
+                    <option value="history">
+                        تاريخ
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Search Results -->
+
+            <div
+                id="searchResults"
+                class="books-container"
+                aria-live="polite">
+
+                <p class="initial-search-message">
+                    ابدأ البحث عن كتابك المفضل.
+                </p>
+
+            </div>
+
+
+            <!-- Load More -->
+
+            <button
+                type="button"
+                id="loadMoreBooks"
+                style="display: none;">
+
+                تحميل المزيد من الكتب
+
+            </button>
+
+        </section>
+
+
+        <!-- ==============================
+             MY LIBRARY
+        ============================== -->
+
+        <section id="my-library">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">
+                    YOUR PERSONAL COLLECTION
+                </p>
+
+                <h2>
+                    مكتبتي الخاصة
+                </h2>
+
+                <p>
+                    اجمع كتبك المفضلة ونظّم رحلتك بين صفحاتها.
+                </p>
+
+            </div>
+
+            <div
+                id="myBooks"
+                class="books-container">
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             FAVORITES
+        ============================== -->
+
+        <section id="favorites">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">
+                    YOUR FAVORITE STORIES
+                </p>
+
+                <h2>
+                    كتبك المفضلة
+                </h2>
+
+                <p>
+                    احتفظ بالكتب التي أحببتها واجعلها قريبة منك دائمًا.
+                </p>
+
+            </div>
+
+            <div
+                id="favoriteBooks"
+                class="books-container">
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             ADD BOOK
+        ============================== -->
+
+        <section id="add-book">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">
+                    GROW YOUR OWN LIBRARY
+                </p>
+
+                <h2>
+                    أضف كتابًا جديدًا
+                </h2>
+
+                <p>
+                    أضف كتبك الخاصة واحتفظ بها داخل مكتبتك الشخصية.
+                </p>
+
+            </div>
+
+
+            <form
+                id="addBookForm"
+                class="add-book-form">
+
+                <input
+                    type="text"
+                    id="bookTitle"
+                    placeholder="اسم الكتاب"
+                    aria-label="اسم الكتاب"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="bookAuthor"
+                    placeholder="اسم المؤلف"
+                    aria-label="اسم المؤلف"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="bookCategory"
+                    placeholder="تصنيف الكتاب"
+                    aria-label="تصنيف الكتاب"
+                    required
+                >
+
+                <textarea
+                    id="bookDescription"
+                    placeholder="وصف الكتاب"
+                    aria-label="وصف الكتاب">
+
+                </textarea>
+
+                <label for="bookCover">
+                    صورة غلاف الكتاب (اختياري)
+                </label>
+
+                <input
+                    type="file"
+                    id="bookCover"
+                    accept="image/*"
+                >
+
+                <button type="submit">
+                    إضافة الكتاب
+                </button>
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==============================
+         BOOK DETAILS POPUP
+    ============================== -->
+
+    <div
+        id="bookPopup"
+        class="book-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-label="تفاصيل الكتاب">
+
+        <div class="popup-content">
+
+            <button
+                type="button"
+                id="closePopup"
+                class="close-popup"
+                aria-label="إغلاق نافذة التفاصيل">
+
+                ×
+
+            </button>
+
+            <div id="popupBookDetails">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
